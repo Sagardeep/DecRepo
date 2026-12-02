@@ -1,0 +1,29 @@
+
+name: Fork Pull Request Approval Test
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  validate-fork-pr:
+    name: Validate Fork Pull Request
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check pull request source
+        run: |
+          echo "Pull Request Number: ${{ github.event.pull_request.number }}"
+          echo "Source Repository: ${{ github.event.pull_request.head.repo.full_name }}"
+          echo "Target Repository: ${{ github.repository }}"
+
+      - name: Validate pull request
+        run: |
+          echo "Fork pull request workflow approved and running successfully."
