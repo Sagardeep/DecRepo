@@ -1,0 +1,17 @@
+name: Approval Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Build step, no approval needed"
+
+  deploy-staging:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: Staging
+    steps:
+      - run: echo "Deployed to Staging after approval"
