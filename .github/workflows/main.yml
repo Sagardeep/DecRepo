@@ -1,0 +1,10 @@
+name: Fork PR Test
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Running for a fork pull request"
